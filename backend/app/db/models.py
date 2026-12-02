@@ -32,6 +32,9 @@ class User(Base):
     degree: Mapped[str] = mapped_column(String(100))
     branch: Mapped[str] = mapped_column(String(150))
     current_year: Mapped[str] = mapped_column(String(50))
+    # Added after launch: accounts created earlier have blanks here.
+    college_name: Mapped[str] = mapped_column(String(150), default="", server_default="")
+    state: Mapped[str] = mapped_column(String(60), default="", server_default="")
     password_hash: Mapped[str] = mapped_column(String(255))
     role: Mapped[str] = mapped_column(String(20), default="student")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now)

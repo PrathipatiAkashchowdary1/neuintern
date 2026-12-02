@@ -9,7 +9,7 @@ export default function PrivacyPolicy() {
 
 <h2>Information we collect</h2>
 <p>
-  We collect personal information that you voluntarily provide to us when you express an interest in obtaining information about us or our programs. This includes your name, email address, phone number, and any educational or professional background details you include when submitting a contact form or an internship application. We may also automatically collect certain technical information, such as your IP address and browser type, to ensure the website functions correctly. Please note that during Phase 1 of our rollout, we do not collect, store, or process any payment or financial information directly on this website.
+  We collect personal information that you voluntarily provide to us when you express an interest in obtaining information about us or our programs. This includes your name, email address, phone number, and the educational details you provide when you create an account, such as your degree, branch, current year, college name and state, as well as any other background details you include when submitting a contact form or an internship application. We may also automatically collect certain technical information, such as your IP address and browser type, to ensure the website functions correctly. Please note that during Phase 1 of our rollout, we do not collect, store, or process any payment or financial information directly on this website.
 </p>
 
 <h2>How we use your information</h2>

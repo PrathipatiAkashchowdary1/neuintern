@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { FiUser, FiMail, FiPhone, FiBookOpen } from 'react-icons/fi'
+import { FiUser, FiMail, FiPhone, FiBookOpen, FiMapPin } from 'react-icons/fi'
 import Seo from '../seo/Seo'
 import Loader from '../components/common/Loader'
 import Stepper from '../components/dashboard/Stepper'
@@ -101,6 +101,9 @@ export default function Dashboard() {
                   <p className="flex items-center gap-2"><FiMail className="text-brand-600" size={15} /> {user?.email}</p>
                   <p className="flex items-center gap-2"><FiPhone className="text-brand-600" size={15} /> {user?.phone}</p>
                   <p className="flex items-center gap-2"><FiBookOpen className="text-brand-600" size={15} /> {user?.degree} · {user?.branch} · {user?.currentYear}</p>
+                  {(user?.collegeName || user?.state) && (
+                    <p className="flex items-center gap-2"><FiMapPin className="text-brand-600 shrink-0" size={15} /> {[user.collegeName, user.state].filter(Boolean).join(', ')}</p>
+                  )}
                 </div>
 
                 <SessionsPanel />

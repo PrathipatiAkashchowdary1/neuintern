@@ -17,6 +17,8 @@ const CSV_COLUMNS = [
   { key: 'degree', label: 'Degree' },
   { key: 'branch', label: 'Branch' },
   { key: 'currentYear', label: 'Year' },
+  { key: 'collegeName', label: 'College' },
+  { key: 'state', label: 'State' },
   { key: 'programTitle', label: 'Program' },
   { key: 'paymentStatus', label: 'Payment Status' },
   { key: 'amount', label: 'Amount' },
@@ -48,7 +50,12 @@ export default function AdminStudents() {
     if (!search) return enrollments
     const q = search.toLowerCase()
     return enrollments.filter(
-      (e) => e.name.toLowerCase().includes(q) || e.email.toLowerCase().includes(q) || e.programTitle.toLowerCase().includes(q)
+      (e) =>
+        e.name.toLowerCase().includes(q) ||
+        e.email.toLowerCase().includes(q) ||
+        e.programTitle.toLowerCase().includes(q) ||
+        (e.collegeName || '').toLowerCase().includes(q) ||
+        (e.state || '').toLowerCase().includes(q)
     )
   }, [enrollments, search])
 

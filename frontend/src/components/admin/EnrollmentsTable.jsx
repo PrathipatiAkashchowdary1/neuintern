@@ -41,6 +41,12 @@ export default function EnrollmentsTable({ enrollments, search, onSearchChange }
                   {e.degree} · {e.branch}
                   <br />
                   {e.currentYear}
+                  {(e.collegeName || e.state) && (
+                    <>
+                      <br />
+                      {[e.collegeName, e.state].filter(Boolean).join(', ')}
+                    </>
+                  )}
                 </td>
                 <td className="px-5 py-4">
                   {e.githubLink || e.linkedinLink ? (

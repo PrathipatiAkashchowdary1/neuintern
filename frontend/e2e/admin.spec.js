@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { API, PNG_1X1, loginAsAdmin } from './helpers'
+import { API, PNG_1X1, loginAsAdmin, uniqueEmail } from './helpers'
 
 test.describe('admin portal', () => {
   test('every admin page opens', async ({ page }) => {
@@ -100,6 +100,27 @@ test.describe('admin portal', () => {
     await page.getByLabel('Company name').fill('हिन्दी कंपनी')
     await page.getByRole('button', { name: 'Save changes' }).click()
     await expect(page.getByText(/Only English\/Western characters/)).toBeVisible()
+  })
+
+  test('the students list shows each student\'s college and state, and can search by them', async ({ page, request }) => {
+    const college = `Findable College ${Date.now()}`
+    const email = uniqueEmail('collegestudent')
+    // Register through the API with a distinctive college, then enroll so the student appears in the list.
+    const sent = await request.post(`${API}/auth/send-otp`, { data: { email, purpose: 'register' } })
+    const { devOtp } = await sent.json()
+    await request.post(`${API}/auth/verify-otp`, { data: { email, otp: devOtp, purpose: 'register' } })
+    const created = await request.post(`${API}/auth/register`, {
+      data: { fullName: 'College Student', email, phone: '9876543210', degree: 'B.Tech', branch: 'ECE', currentYear: '2nd Year', collegeName: college, state: 'Maharashtra', password: 'Str0ngPass!99' },
+    })
+    expect(created.status()).toBe(201)
+    const enrolled = await request.post(`${API}/enrollments`, { data: { programSlug: 'web-development' }, headers: { 'X-Requested-With': 'neuintern' } })
+    expect(enrolled.status()).toBe(201)
+
+    await loginAsAdmin(page)
+    await page.goto('/admin/students')
+    await page.getByPlaceholder(/search/i).first().fill('Findable College')
+    const row = page.getByRole('row', { name: new RegExp(email) })
+    await expect(row).toContainText(`${college}, Maharashtra`)
   })
 
   test('a contact message shows up under Messages and in the email queue', async ({ page, request }) => {

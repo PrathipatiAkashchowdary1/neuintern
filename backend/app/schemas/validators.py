@@ -26,3 +26,36 @@ def normalize_and_validate_indian_phone(value: str) -> str:
         raise ValueError("Enter a valid 10-digit Indian mobile number")
 
     return cleaned
+
+
+# The 28 states and 8 union territories of India. The frontend's list in
+# frontend/src/data/indianStates.js must match (a test compares them).
+INDIAN_STATES = [
+    "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat",
+    "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh",
+    "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan",
+    "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal",
+    "Andaman and Nicobar Islands", "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu",
+    "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry",
+]
+_STATES_BY_LOWER = {name.lower(): name for name in INDIAN_STATES}
+
+
+def validate_state(value: str) -> str:
+    """Returns the state's canonical spelling, or raises if it is not a real state / UT."""
+    canonical = _STATES_BY_LOWER.get(re.sub(r"\s+", " ", (value or "").strip()).lower())
+    if canonical is None:
+        raise ValueError("Select your state or union territory")
+    return canonical
+
+
+def validate_college_name(value: str) -> str:
+    """Tidies whitespace and checks the length; the name itself is free text."""
+    cleaned = re.sub(r"\s+", " ", (value or "").strip())
+    if any(ord(ch) < 32 for ch in cleaned):
+        raise ValueError("College name contains invalid characters")
+    if len(cleaned) < 2:
+        raise ValueError("Enter your college name")
+    if len(cleaned) > 150:
+        raise ValueError("College name must be 150 characters or fewer")
+    return cleaned

@@ -18,12 +18,40 @@ test.describe('sign up, log in, log out', () => {
     await page.getByLabel('Degree').selectOption('B.Tech')
     await page.getByLabel('Branch / Stream').fill('Computer Science')
     await page.getByLabel('Current year').selectOption('3rd Year')
+    await page.getByLabel('College name').fill('Signup Institute of Technology')
+    await page.getByLabel('State', { exact: true }).selectOption('Kerala')
     await page.getByLabel('Password', { exact: true }).fill(PASSWORD)
     await page.getByRole('button', { name: /Create Account/ }).click()
 
     await expect(page).toHaveURL(/\/dashboard/)
     await expect(page.getByRole('heading', { name: /Welcome, Signup/ })).toBeVisible()
     await expect(page.getByText(email)).toBeVisible()
+    await expect(page.getByText('Signup Institute of Technology, Kerala')).toBeVisible() // the profile card
+  })
+
+  test('college name and state are required', async ({ page }) => {
+    const registerCalls = []
+    page.on('request', (req) => req.url().endsWith('/auth/register') && registerCalls.push(req.url()))
+    await page.goto('/register')
+    await page.getByLabel('Email', { exact: true }).fill(uniqueEmail('required'))
+    await page.getByRole('button', { name: /Send Verification Code/ }).click()
+    await page.getByRole('button', { name: /Verify Email/ }).click()
+    await page.getByLabel('Full name').fill('Missing Fields')
+    await page.getByLabel('Phone number').fill('9876543210')
+    await page.getByLabel('Degree').selectOption('B.Tech')
+    await page.getByLabel('Branch / Stream').fill('CSE')
+    await page.getByLabel('Current year').selectOption('3rd Year')
+    await page.getByLabel('Password', { exact: true }).fill(PASSWORD)
+    await page.getByRole('button', { name: /Create Account/ }).click()
+    await expect(page.getByText('College name is required')).toBeVisible()
+    await expect(page.getByText('Please select your state')).toBeVisible()
+    expect(registerCalls).toEqual([]) // the form stops it before anything is sent
+
+    // The state list offers real states and union territories only.
+    const options = await page.getByLabel('State', { exact: true }).locator('option').allTextContents()
+    expect(options).toContain('Telangana')
+    expect(options).toContain('Ladakh')
+    expect(options.length).toBe(37) // the 36 plus the placeholder
   })
 
   test('a password shorter than 8 characters is rejected on the form', async ({ page }) => {
@@ -38,6 +66,8 @@ test.describe('sign up, log in, log out', () => {
     await page.getByLabel('Degree').selectOption('B.Tech')
     await page.getByLabel('Branch / Stream').fill('CSE')
     await page.getByLabel('Current year').selectOption('3rd Year')
+    await page.getByLabel('College name').fill('Short Pass College')
+    await page.getByLabel('State', { exact: true }).selectOption('Goa')
     await page.getByLabel('Password', { exact: true }).fill('abc1234') // 7 characters
     await page.getByRole('button', { name: /Create Account/ }).click()
     await expect(page.getByText('Password must be at least 8 characters')).toBeVisible()

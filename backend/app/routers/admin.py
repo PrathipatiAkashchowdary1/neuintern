@@ -61,6 +61,8 @@ async def list_all_enrollments(
         entry["degree"] = user.degree if user else None
         entry["branch"] = user.branch if user else None
         entry["currentYear"] = user.current_year if user else None
+        entry["collegeName"] = (user.college_name or None) if user else None
+        entry["state"] = (user.state or None) if user else None
         data.append(entry)
 
     return {"success": True, "data": data, "meta": {"total": len(data)}}

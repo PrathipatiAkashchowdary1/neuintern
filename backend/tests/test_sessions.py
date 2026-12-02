@@ -90,7 +90,7 @@ class TestCreation:
         add_otp(db, "new@example.com", "register")
         r = client.post(
             "/api/auth/register",
-            json={"fullName": "New One", "email": "new@example.com", "phone": "9876543210", "degree": "B", "branch": "C", "currentYear": "3", "password": PASSWORD},
+            json={"fullName": "New One", "email": "new@example.com", "phone": "9876543210", "degree": "B", "branch": "C", "currentYear": "3", "collegeName": "Test College", "state": "Kerala", "password": PASSWORD},
         )
         assert r.status_code == 201
         assert len(sessions(db)) == 1 and client.get("/api/auth/me").status_code == 200

@@ -15,7 +15,7 @@ export async function createStudent(request, { email = uniqueEmail('student'), p
   const verified = await request.post(`${API}/auth/verify-otp`, { data: { email, otp: devOtp, purpose: 'register' } })
   expect(verified.ok()).toBeTruthy()
   const created = await request.post(`${API}/auth/register`, {
-    data: { fullName: name, email, phone: '9876543210', degree: 'B.Tech', branch: 'CSE', currentYear: '3rd Year', password },
+    data: { fullName: name, email, phone: '9876543210', degree: 'B.Tech', branch: 'CSE', currentYear: '3rd Year', collegeName: 'E2E College of Engineering', state: 'Karnataka', password },
   })
   expect(created.status()).toBe(201)
   return { email, password, name }

@@ -60,6 +60,8 @@ REGISTER = {
     "degree": "B.Tech",
     "branch": "CSE",
     "currentYear": "3",
+    "collegeName": "Test Institute of Technology",
+    "state": "Telangana",
     "password": PASSWORD,
 }
 

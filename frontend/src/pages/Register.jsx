@@ -6,6 +6,7 @@ import { FiUserPlus, FiAlertCircle, FiMail, FiCheckCircle, FiArrowRight } from '
 import Seo from '../seo/Seo'
 import { useAuth } from '../context/AuthContext'
 import { sendOtp, verifyOtp } from '../api/auth'
+import { INDIAN_STATES } from '../data/indianStates'
 
 const DEGREES = ['B.Tech', 'B.E.', 'BCA', 'B.Sc', 'M.Tech', 'MCA', 'M.Sc', 'Other']
 const YEARS = ['1st Year', '2nd Year', '3rd Year', '4th Year', 'Final Year', 'Graduated']
@@ -215,6 +216,8 @@ function DetailsStep({ email, onSubmitted, onError, clearError, registerUser }) 
         degree: formData.degree,
         branch: formData.branch,
         currentYear: formData.currentYear,
+        collegeName: formData.collegeName,
+        state: formData.state,
         password: formData.password,
       })
       onSubmitted()
@@ -309,6 +312,42 @@ function DetailsStep({ email, onSubmitted, onError, clearError, registerUser }) 
           </select>
           {errors.currentYear && <p className="text-red-500 text-xs mt-1">{errors.currentYear.message}</p>}
         </div>
+      </div>
+
+      <div>
+        <label htmlFor="collegeName" className="text-sm font-medium text-ink-800">College name</label>
+        <input
+          id="collegeName"
+          {...register('collegeName', {
+            required: 'College name is required',
+            validate: (value) => {
+              const length = value.trim().replace(/\s+/g, ' ').length
+              if (length < 2) return 'Enter your college name'
+              if (length > 150) return 'College name must be 150 characters or fewer'
+              return true
+            },
+          })}
+          className="w-full mt-1.5 rounded-xl border border-ink-900/10 px-4 py-3 text-sm focus:outline-none focus:border-brand-400 focus:ring-4 focus:ring-brand-100"
+          placeholder="Your college or university"
+          autoComplete="organization"
+        />
+        {errors.collegeName && <p className="text-red-500 text-xs mt-1">{errors.collegeName.message}</p>}
+      </div>
+
+      <div>
+        <label htmlFor="state" className="text-sm font-medium text-ink-800">State</label>
+        <select
+          id="state"
+          {...register('state', { required: 'Please select your state' })}
+          className="w-full mt-1.5 rounded-xl border border-ink-900/10 px-4 py-3 text-sm focus:outline-none focus:border-brand-400 focus:ring-4 focus:ring-brand-100 bg-white"
+          defaultValue=""
+        >
+          <option value="" disabled>Select your state or union territory</option>
+          {INDIAN_STATES.map((name) => (
+            <option key={name} value={name}>{name}</option>
+          ))}
+        </select>
+        {errors.state && <p className="text-red-500 text-xs mt-1">{errors.state.message}</p>}
       </div>
 
       <div>

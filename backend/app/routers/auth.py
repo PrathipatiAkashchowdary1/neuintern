@@ -27,6 +27,8 @@ def _user_out(user: User) -> dict:
         "degree": user.degree,
         "branch": user.branch,
         "currentYear": user.current_year,
+        "collegeName": user.college_name or "",
+        "state": user.state or "",
         "role": user.role,
     }
 
@@ -177,6 +179,8 @@ async def register(request: Request, response: Response, payload: RegisterReques
         degree=payload.degree,
         branch=payload.branch,
         current_year=payload.current_year,
+        college_name=payload.college_name,
+        state=payload.state,
         password_hash=hash_password(payload.password),
         role="student",
     )
