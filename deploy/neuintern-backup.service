@@ -1,0 +1,6 @@
+[Unit]
+Description=NeuIntern database backup
+
+[Service]
+Type=oneshot
+ExecStart=/opt/neuintern/backup.sh

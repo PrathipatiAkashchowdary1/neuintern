@@ -94,7 +94,7 @@ async def send_otp(
     # Dev convenience only: with no SMTP configured, echo the code back so
     # the flow is testable without a real mail server. Never happens once
     # SMTP is configured (see app/services/email_service.py).
-    if not settings.smtp_configured:
+    if not settings.smtp_configured and not settings.is_production:
         response["devOtp"] = otp
     return response
 
@@ -126,7 +126,7 @@ async def forgot_password(
     otp = generate_and_send_otp(db, payload.email, "reset_password", background_tasks)
 
     response = {"success": True, "message": generic_message}
-    if not settings.smtp_configured:
+    if not settings.smtp_configured and not settings.is_production:
         response["devOtp"] = otp
     return response
 
