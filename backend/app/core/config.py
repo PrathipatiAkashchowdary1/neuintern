@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     # Set in Razorpay Dashboard > Webhooks (separate from the API key secret).
     razorpay_webhook_secret: str = ""
 
-    database_url: str = ""
+    database_url: str = "sqlite:///./neuintern.db"
 
     smtp_host: str = ""
     smtp_port: int = 587

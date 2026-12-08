@@ -15,10 +15,14 @@ Razorpay Python SDK · slowapi (rate limiting) · Pydantic v2
 python3 -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env            # edit JWT_SECRET, CORS_ORIGIN, Razorpay keys
+cp .env.example .env            # Windows: Copy-Item .env.example .env
+# edit JWT_SECRET, CORS_ORIGIN, and Razorpay keys as needed
 alembic upgrade head            # create/upgrade the database schema
 uvicorn app.main:app --reload --port 8000
 ```
+
+SQLite is the default local database (`./neuintern.db`). Set `DATABASE_URL` in
+`.env` only when you want to use a different database.
 
 - API: `http://localhost:8000`
 - Interactive docs: `http://localhost:8000/docs`
