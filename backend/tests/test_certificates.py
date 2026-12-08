@@ -171,6 +171,35 @@ class TestCertificateEndpoints:
         e = _paid(make_enrollment, user, days_ago=3)
         assert client.get(f"/api/enrollments/{e.id}/certificate/pdf", headers=auth(user)).status_code == 403
 
+    def test_day_27_stays_locked_day_28_unlocks_through_the_portal(
+        self, client, db, make_user, make_enrollment, auth, outbox
+    ):
+        """Paid students: still locked on day 27 (even after the scheduler runs),
+        downloadable from day 28."""
+        user = make_user()
+        day27 = _paid(make_enrollment, user, days_ago=27)
+        day28 = _paid(make_enrollment, user, days_ago=28)
+
+        assert process_due_certificates(db) == 1  # only the day-28 enrollment is due
+
+        for path in ("certificate", "certificate/pdf"):
+            r = client.get(f"/api/enrollments/{day27.id}/{path}", headers=auth(user))
+            assert r.status_code == 403
+            assert completion_date(day27).strftime("%B %d, %Y") in r.json()["message"]
+
+        assert client.get(f"/api/enrollments/{day28.id}/certificate", headers=auth(user)).status_code == 200
+        pdf = client.get(f"/api/enrollments/{day28.id}/certificate/pdf", headers=auth(user))
+        assert pdf.status_code == 200
+        assert pdf.content.startswith(b"%PDF")
+
+    def test_unpaid_student_stays_locked_even_after_day_28(self, client, db, make_user, make_enrollment, auth):
+        user = make_user()
+        e = make_enrollment(user, days_ago=40)
+        assert process_due_certificates(db) == 0
+        r = client.get(f"/api/enrollments/{e.id}/certificate", headers=auth(user))
+        assert r.status_code == 403
+        assert "payment" in r.json()["message"].lower()
+
     def test_unlocked_certificate_data_and_pdf(self, client, db, make_user, make_enrollment, auth, outbox):
         user = make_user()
         e = _paid(make_enrollment, user, days_ago=40)
